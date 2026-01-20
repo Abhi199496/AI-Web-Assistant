@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>J.A.R.V.I.S. - Mobile Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>J.A.R.V.I.S.</h1>
+                <span class="subtitle">Just A Rather Very Intelligent System</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Ready</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Visual Display -->
+            <div class="visual-display">
+                <div class="hud">
+                    <div class="hud-line"></div>
+                    <div class="hud-line"></div>
+                    <div class="hud-line"></div>
+                    <div class="jarvis-face">
+                        <div class="eye left-eye"></div>
+                        <div class="eye right-eye"></div>
+                    </div>
+                </div>
+                <div class="response-display" id="responseDisplay">
+                    <p id="responseText">Hello, I am J.A.R.V.I.S. How can I assist you today?</p>
+                </div>
+            </div>
+
+            <!-- Conversation History -->
+            <div class="conversation-history" id="conversationHistory">
+                <!-- Messages will be added here -->
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="voice-controls">
+                    <button class="voice-btn" id="voiceBtn">
+                        <i class="fas fa-microphone"></i>
+                        <span class="btn-text">Tap to Speak</span>
+                    </button>
+                    <div class="voice-visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" id="clearBtn" title="Clear History">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="action-btn" id="helpBtn" title="Help">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button class="action-btn" id="settingsBtn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button class="close-modal" id="closeSettings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting">
+                        <label for="voiceSelect">Voice Type</label>
+                        <select id="voiceSelect">
+                            <option value="male">Male Voice</option>
+                            <option value="female">Female Voice</option>
+                        </select>
+                    </div>
+                    <div class="setting">
+                        <label for="wakeWord">Wake Word</label>
+                        <input type="text" id="wakeWord" value="Jarvis" placeholder="Enter wake word">
+                    </div>
+                    <div class="setting">
+                        <label>
+                            <input type="checkbox" id="soundEffects" checked>
+                            Enable Sound Effects
+                        </label>
+                    </div>
+                    <div class="setting">
+                        <label>
+                            <input type="checkbox" id="autoStart" checked>
+                            Auto-start listening
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Help & Commands</h2>
+                    <button class="close-modal" id="closeHelp">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h3>Available Commands:</h3>
+                    <ul>
+                        <li>"What time is it?" - Get current time</li>
+                        <li>"What's the date?" - Get today's date</li>
+                        <li>"Open [website]" - Open a website</li>
+                        <li>"Search for [query]" - Search the web</li>
+                        <li>"Tell me a joke" - Hear a random joke</li>
+                        <li>"Weather in [city]" - Get weather info</li>
+                        <li>"Set alarm for [time]" - Set an alarm</li>
+                        <li>"Create note [content]" - Create a note</li>
+                    </ul>
+                    <p>Say "Jarvis" followed by your command to activate.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wake Word Indicator -->
+        <div class="wake-word-indicator" id="wakeIndicator">
+            <i class="fas fa-broadcast-tower"></i>
+            <span>Listening for "Jarvis"</span>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="wakeSound" src="sounds/wake-sound.mp3" preload="auto"></audio>
+    <audio id="responseSound" src="sounds/response-sound.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
